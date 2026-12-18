@@ -31,20 +31,18 @@ export function DessertVisual({
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#171512]">
-      <div
-        className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-105"
-        style={{
-          transform: imageScale !== 1 ? `scale(${imageScale})` : undefined,
-          transformOrigin: imagePosition,
-        }}
-      >
+      <div className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-105">
         <img
           src={image}
           alt={`${name} — ${category === "waffles" ? "Waffle" : "Chocolate Dessert Bowl"}`}
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          style={{ objectPosition: imagePosition }}
+          style={{
+            objectPosition: imagePosition,
+            transform: imageScale !== 1 ? `scale(${imageScale})` : undefined,
+            transformOrigin: imagePosition,
+          }}
           className="h-full w-full object-cover"
         />
       </div>
