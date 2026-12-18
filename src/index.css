@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-script: "Kaushan Script", cursive;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #0e0d0b;
+    color: #f7f3e9;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+}
+
+/* Subtle atmospheric grain and warm ambient surface texture */
+.bg-atmosphere {
+  background-color: #0e0d0b;
+  background-image:
+    radial-gradient(60rem 36rem at 85% 6%, rgba(212, 228, 38, 0.06), transparent 60%),
+    radial-gradient(50rem 32rem at 12% 18%, rgba(201, 162, 77, 0.07), transparent 65%),
+    radial-gradient(rgba(247, 243, 233, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+
+/* Compositor-only hero animations */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-image-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes subtle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-hero-up {
+  animation: hero-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 160ms;
+}
+
+.animate-hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+.animate-hero-image {
+  animation: hero-image-scale 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: subtle-float 7s ease-in-out infinite;
+}
+
+/* Scroll reveal helper (16px upward entrance, compositor only) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Dark theme harmonization for Leaflet OpenStreetMap tiles */
+.dark-leaflet-container .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%);
+}
+
+.dark-leaflet-container .leaflet-control-attribution {
+  background: rgba(14, 13, 11, 0.85) !important;
+  color: #9c9486 !important;
+  font-size: 10px !important;
+  margin: 0 12px 10px 0 !important;
+  padding: 2px 8px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(247, 243, 233, 0.1) !important;
+}
+
+.dark-leaflet-container .leaflet-control-attribution a {
+  color: #d6cfc3 !important;
+}
+
+.dark-leaflet-container .leaflet-control-zoom a {
+  background-color: #171512 !important;
+  color: #f7f3e9 !important;
+  border-color: rgba(247, 243, 233, 0.14) !important;
+}
+
+.dark-leaflet-container .leaflet-control-zoom a:hover {
+  background-color: #221f1a !important;
+  color: #d4e426 !important;
+}
+
+.dark-leaflet-container .leaflet-popup-content-wrapper,
+.dark-leaflet-container .leaflet-popup-tip {
+  background-color: #171512 !important;
+  color: #f7f3e9 !important;
+  border: 1px solid rgba(212, 228, 38, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-up,
+  .animate-hero-image,
+  .animate-float-slow {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
