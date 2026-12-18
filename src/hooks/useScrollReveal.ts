@@ -15,25 +15,49 @@ export function useScrollReveal<T extends HTMLElement>() {
       return;
     }
 
-    if (typeof IntersectionObserver === "undefined") {
-      setIsVisible(true);
+    const revealIfInView = () => {
+      const rect = element.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 160 && rect.bottom >= -160) {
+        setIsVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInView()) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
-    );
+    let observer: IntersectionObserver | null = null;
+    const cleanup = () => {
+      window.removeEventListener("scroll", onScroll);
+      observer?.disconnect();
+    };
 
-    observer.observe(element);
-    return () => observer.disconnect();
+    const onScroll = () => {
+      if (revealIfInView()) {
+        cleanup();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setIsVisible(true);
+              cleanup();
+            }
+          }
+        },
+        { threshold: 0, rootMargin: "160px 0px 160px 0px" }
+      );
+      observer.observe(element);
+    }
+
+    return cleanup;
   }, []);
 
   return { ref, isVisible };

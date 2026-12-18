@@ -6,7 +6,6 @@ import {
   type MenuFilter,
   type WaffleMenuItem,
 } from "../data/menu";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 import { DessertVisual } from "./DessertVisual";
 
 interface MenuSectionProps {
@@ -145,16 +144,12 @@ function BowlCard({ item }: { item: BowlMenuItem }) {
 }
 
 export function MenuSection({ activeFilter, onFilterChange }: MenuSectionProps) {
-  const { ref, isVisible } = useScrollReveal<HTMLElement>();
   const { waffles, bowls } = filterMenuData(activeFilter);
 
   return (
     <section
       id="menu"
-      ref={ref}
-      className={`py-16 sm:py-24 border-t border-[#F7F3E9]/8 reveal-on-scroll ${
-        isVisible ? "is-visible" : ""
-      }`}
+      className="scroll-mt-20 py-14 sm:py-24 border-t border-[#F7F3E9]/8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Menu header + Filter Tabs */}

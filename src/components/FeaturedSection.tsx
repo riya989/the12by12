@@ -15,7 +15,7 @@ export function FeaturedSection({ onSelectCategory }: FeaturedSectionProps) {
     <section
       id="featured"
       ref={ref}
-      className={`py-16 sm:py-20 border-t border-[#F7F3E9]/8 reveal-on-scroll ${
+      className={`scroll-mt-20 py-14 sm:py-20 border-t border-[#F7F3E9]/8 reveal-on-scroll ${
         isVisible ? "is-visible" : ""
       }`}
     >

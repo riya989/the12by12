@@ -10,7 +10,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={ref}
-      className={`py-16 sm:py-24 border-t border-[#F7F3E9]/8 reveal-on-scroll ${
+      className={`scroll-mt-20 py-16 sm:py-24 border-t border-[#F7F3E9]/8 reveal-on-scroll ${
         isVisible ? "is-visible" : ""
       }`}
     >
